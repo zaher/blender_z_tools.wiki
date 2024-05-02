@@ -38,6 +38,24 @@ obj.data.attributes.add(name="myAttributeFloat", type="BOOLEAN", domain="FACE")
 obj.data.attributes.remove(name="myAttributeFloat", type="BOOLEAN", domain="FACE")
 ```
 
+#### Add Custom Attribute to the Data
+
+```python
+import bpy
+
+class MyGroup(bpy.types.PropertyGroup):
+    myItems = []
+    enums = bpy.props.EnumProperty(name="My Items", items=myItems)
+
+bpy.utils.register_class(MyGroup)
+bpy.types.Mesh.my_group = bpy.props.PointerProperty(type=MyGroup)
+
+bpy.context.active_object.data.my_group.myItems.append(100)
+bpy.context.active_object.data.my_group.myItems.append(101)
+
+print(bpy.context.active_object.data.my_group.myItems)
+```
+
 #### List faces Attributes
 
 ```python

@@ -71,7 +71,15 @@ for attr in dir(bm.faces.layers):
 
 #### Check attribute if exists (Edit,Object) Modes
 
-```
+```python
 print(bpy.context.object.data.attributes.get('z_convex'))
 print('z_convex' in bpy.context.object.data.attributes)
+```
+
+#### Delete attribute
+
+```python
+attr = bpy.context.object.data.attributes['z_convex']
+if attr != None:
+    bpy.context.object.data.attributes.remove(attr)
 ```

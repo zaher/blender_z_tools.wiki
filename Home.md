@@ -68,3 +68,10 @@ for attr in dir(bm.faces.layers):
         continue
     print(attr, getattr(bm.faces.layers, attr).keys())
 ```
+
+#### Check attribute if exists (Edit,Object) Modes
+
+```
+print(bpy.context.object.data.attributes.get('z_convex'))
+print('z_convex' in bpy.context.object.data.attributes)
+```

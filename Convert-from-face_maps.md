@@ -1,4 +1,4 @@
-Use this script
+Use this script in Object Mode, Press Alt+P to run
 
 Convert Convex face_maps
 
